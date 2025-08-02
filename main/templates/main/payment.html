@@ -1,0 +1,77 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Payment | Kimoclothing</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f7f7f7;
+            text-align: center;
+            padding: 50px;
+        }
+
+        .qr-container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 15px;
+            max-width: 500px;
+            margin: auto;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .qr-container img {
+            width: 250px;
+            height: auto;
+            border: 2px solid #ddd;
+            border-radius: 15px;
+        }
+
+        button {
+            background-color: #ffa41c;
+            border: none;
+            padding: 12px 24px;
+            margin-top: 20px;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #ff8c00;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <img src="{% static 'images/logo.png' %}" alt="Kimoclothing Logo">
+        </div>
+        <nav>
+    <ul>
+        <li><a href="{% url 'home' %}">Home</a></li>
+        <li><a href="{% url 'men' %}">Men</a></li>
+        <li><a href="{% url 'women' %}">Women</a></li>
+        <li><a href="{% url 'kids' %}">Kids</a></li>
+
+        {% if user.is_authenticated %}
+            <li><a href="{% url 'account' %}">My Profile</a></li>
+            <li><a href="{% url 'logout' %}">Logout</a></li>
+        {% else %}
+            <li><a href="{% url 'account' %}">Account</a></li>
+        {% endif %}
+    </ul>
+</nav>
+
+    </header>
+    <div class="qr-container">
+        <h2>📱 Scan to Pay</h2>
+        <p>Use your UPI app to scan the QR code and complete the payment.</p>
+        <img src="{% static 'images/qr.png' %}" alt="QR Code for Payment">
+        <br><br>
+        <button onclick="window.location.href='/'">Go to Home</button>
+    </div>
+</body>
+</html>

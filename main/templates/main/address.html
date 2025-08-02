@@ -1,0 +1,124 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Shipping Address | Kimoclothing</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f3f3f3;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #fff;
+            padding: 20px 30px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 40px auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.05);
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        form label {
+            display: block;
+            margin: 12px 0 6px;
+            font-weight: bold;
+        }
+
+        form input,
+        form textarea,
+        form select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        .submit-btn {
+            background-color: #ffa41c;
+            color: black;
+            border: none;
+            padding: 12px;
+            font-size: 16px;
+            border-radius: 6px;
+            width: 100%;
+            margin-top: 20px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .submit-btn:hover {
+            background-color: #ff8c00;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+        <div class="logo">
+            <img src="{% static 'images/logo.png' %}" alt="Kimoclothing Logo">
+        </div>
+        <nav>
+    <ul>
+        <li><a href="{% url 'home' %}">Home</a></li>
+        <li><a href="{% url 'men' %}">Men</a></li>
+        <li><a href="{% url 'women' %}">Women</a></li>
+        <li><a href="{% url 'kids' %}">Kids</a></li>
+
+        {% if user.is_authenticated %}
+            <li><a href="{% url 'account' %}">My Profile</a></li>
+            <li><a href="{% url 'logout' %}">Logout</a></li>
+        {% else %}
+            <li><a href="{% url 'account' %}">Account</a></li>
+        {% endif %}
+    </ul>
+</nav>
+
+    </header>
+<div class="container">
+    <h2>🏠 Shipping Address</h2>
+    <form method="post">
+        {% csrf_token %}
+        <label for="fullname">Full Name</label>
+        <input type="text" name="fullname" required>
+
+        <label for="phone">Phone Number</label>
+        <input type="tel" name="phone" required>
+
+        <label for="pincode">Pincode</label>
+        <input type="text" name="pincode" required>
+
+        <label for="address">Address Line</label>
+        <textarea name="address" rows="3" required></textarea>
+
+        <label for="city">City</label>
+        <input type="text" name="city" required>
+
+        <label for="state">State</label>
+        <input type="text" name="state" required>
+
+        <button type="submit" class="submit-btn">Proceed to payment</button>
+    </form>
+</div>
+
+</body>
+</html>

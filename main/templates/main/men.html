@@ -1,0 +1,57 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Men's Collection</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="{% static 'images/logo.png' %}" alt="Kimoclothing Logo">
+        </div>
+        <nav>
+    <ul>
+        <li><a href="{% url 'home' %}">Home</a></li>
+        <li><a href="{% url 'men' %}">Men</a></li>
+        <li><a href="{% url 'women' %}">Women</a></li>
+        <li><a href="{% url 'kids' %}">Kids</a></li>
+
+        {% if user.is_authenticated %}
+            <li><a href="{% url 'account' %}">My Profile</a></li>
+            <li><a href="{% url 'logout' %}">Logout</a></li>
+        {% else %}
+            <li><a href="{% url 'account' %}">Account</a></li>
+        {% endif %}
+    </ul>
+</nav>
+
+    </header>
+
+    <h1>🧍 Men's Clothing</h1>
+
+    <div class="banner-row">
+        
+       
+    </div>
+
+    <div class="product-container">
+    {% for product in products %}
+    <div class="product-card">
+        <a href="{% url 'cart' product.id %}?next={% url 'cart' product.id %}">
+
+            <img src="{% static 'images/' %}{{ product.image }}" alt="{{ product.name }}">
+
+        </a>
+        <h3>{{ product.name }}</h3>
+        <p>₹{{ product.price }}</p>
+        
+    </div>
+    {% endfor %}
+</div>
+
+
+
+</body>
+</html>

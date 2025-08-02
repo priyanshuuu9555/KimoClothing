@@ -1,0 +1,43 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Kimoclothing</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <img src="{% static 'images/logo.png' %}" alt="Kimoclothing Logo">
+    </div>
+    <nav>
+    <ul>
+        <li><a href="{% url 'home' %}">Home</a></li>
+        <li><a href="{% url 'men' %}">Men</a></li>
+        <li><a href="{% url 'women' %}">Women</a></li>
+        <li><a href="{% url 'kids' %}">Kids</a></li>
+
+        {% if user.is_authenticated %}
+            <li><a href="{% url 'account' %}">My Profile</a></li>
+            <li><a href="{% url 'logout' %}">Logout</a></li>
+        {% else %}
+            <li><a href="{% url 'account' %}">Account</a></li>
+        {% endif %}
+    </ul>
+</nav>
+
+
+</header>
+
+<section class="banner">
+    <img src="{% static 'images/banner.jpg' %}" alt="Banner">
+</section>
+
+<footer>
+    <p>&copy; 2025 Kimoclothing</p>
+</footer>
+
+</body>
+</html>

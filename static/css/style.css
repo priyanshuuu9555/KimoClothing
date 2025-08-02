@@ -1,0 +1,164 @@
+/* Set entire page background to white */
+body {
+    background-color: white;
+    margin: 0;
+    padding: 0;
+    color: black;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background-color: #fff;
+    padding: 20px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.logo img {
+    height: 40px;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+}
+
+.banner img {
+    width: 100%;
+    height: auto;
+}
+
+footer {
+    background: #222;
+    color: #fff;
+    text-align: center;
+    padding: 15px;
+    margin-top: 40px;
+}
+
+/* Product listing */
+.product-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* ✅ 2 columns */
+    gap: 25px; /* spacing between cards */
+    padding: 30px;
+    justify-items: center;
+}
+
+
+.product-card img {
+    width: 100%;
+    height: 450px; /* 🔺 Increased height */
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+
+
+.product-card {
+    text-align: center;
+    padding: 10px;
+    min-height: 550px; /* Ensure box height is tall */
+    box-shadow: 0 0 10px rgba(0,0,0,0.1); /* Optional styling */
+}
+
+
+/* Banner row */
+.banner-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+}
+
+.half-banner-img {
+    width: 50%;
+    height: auto;
+    object-fit: cover;
+}
+
+/* Cart section */
+.cart-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 60vh;
+    background-color: white;
+}
+
+.cart-container img {
+    max-width: 90%;
+    height: auto;
+    border-radius: 10px;
+}
+
+/* Options section for size and color */
+.cart-options {
+    text-align: center;
+    margin-top: 20px;
+    padding: 20px;
+}
+
+.cart-options h2 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+
+.option-group {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.option-group button {
+    padding: 10px 20px;
+    font-size: 1rem;
+    background-color: #000;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.option-group button:hover {
+    background-color: #444;
+}
+
+/* Active state for selected buttons */
+.option-group button.active {
+    background-color: #00bcd4;
+    color: #000;
+    font-weight: bold;
+}
+
+/* Continue button styling */
+#continue-btn {
+    padding: 12px 25px;
+    font-size: 1rem;
+    background-color: #28a745;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 20px;
+    display: none; /* shown by JS */
+}
+
+#continue-btn:hover {
+    background-color: #218838;
+}

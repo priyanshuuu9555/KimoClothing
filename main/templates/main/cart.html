@@ -1,0 +1,109 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cart Page</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <style>
+        .option-buttons button {
+            background-color: black;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        .option-buttons button.active {
+            background-color: #00bcd4;
+            color: black;
+            font-weight: bold;
+        }
+    </style>
+
+    <script>
+        let selectedSize = '';
+        let selectedColor = '';
+
+        function selectSize(size, el) {
+            selectedSize = size;
+            document.getElementById("selected-size").value = size;
+
+            // Remove 'active' from all size buttons
+            const allSizeButtons = document.querySelectorAll('.size-btn');
+            allSizeButtons.forEach(btn => btn.classList.remove('active'));
+            el.classList.add('active');
+
+            checkFormReady();
+        }
+
+        function selectColor(color, el) {
+            selectedColor = color;
+            document.getElementById("selected-color").value = color;
+
+            // Remove 'active' from all color buttons
+            const allColorButtons = document.querySelectorAll('.color-btn');
+            allColorButtons.forEach(btn => btn.classList.remove('active'));
+            el.classList.add('active');
+
+            checkFormReady();
+        }
+
+        function checkFormReady() {
+            const btn = document.getElementById("continue-btn");
+            if (selectedSize && selectedColor) {
+                btn.style.display = "inline-block";
+            }
+        }
+    </script>
+</head>
+<body>
+<header>
+    <div class="logo">
+        <img src="{% static 'images/logo.png' %}" alt="Kimoclothing Logo">
+    </div>
+    <nav>
+        <ul>
+            <li><a href="{% url 'home' %}">Home</a></li>
+            <li><a href="{% url 'men' %}">Men</a></li>
+            <li><a href="{% url 'women' %}">Women</a></li>
+            <li><a href="{% url 'kids' %}">Kids</a></li>
+        </ul>
+    </nav>
+</header>
+
+<h1>🛒 Cart Page</h1>
+<div class="cart-page-wrapper">
+    <div class="cart-container">
+        <img src="{% static 'images/' %}{{ product.image }}" alt="{{ product.name }}">
+
+
+    </div>
+
+    <div class="button-section">
+        <h2>Select Size</h2>
+        <div class="option-buttons">
+            <button class="size-btn" onclick="selectSize('S', this)">S</button>
+            <button class="size-btn" onclick="selectSize('M', this)">M</button>
+            <button class="size-btn" onclick="selectSize('L', this)">L</button>
+            <button class="size-btn" onclick="selectSize('XL', this)">XL</button>
+        </div>
+
+        <h2>Select Color</h2>
+        <div class="option-buttons">
+            <button class="color-btn" onclick="selectColor('Red', this)">Red</button>
+            <button class="color-btn" onclick="selectColor('Blue', this)">Blue</button>
+            <button class="color-btn" onclick="selectColor('Black', this)">Black</button>
+            <button class="color-btn" onclick="selectColor('White', this)">White</button>
+        </div>
+
+        <form action="{% url 'address' %}" method="get" style="text-align: center;">
+            <input type="hidden" name="size" id="selected-size">
+            <input type="hidden" name="color" id="selected-color">
+            <button type="submit" id="continue-btn">Continue to Address and Payment</button>
+        </form>
+    </div>
+</body>
+</html>
